@@ -25,7 +25,7 @@ Companion skills (use them when installed; this skill works alone): `hachibu-mon
 
 0. No BudgeBit tools in this session → follow [references/getting-budgebit.md](references/getting-budgebit.md) and stop there. Never plan from guesses.
 1. `Budgebit:get_context`
-2. Memory: `Budgebit:list_tasks` with `search: "Coach Memory"` and `include_done: true`, then open it by `task_id`. Also `Budgebit:recall_memories`. No memory found → run the onboarding workflow in `hachibu-memory` (or, if that skill is missing, ask the 3 onboarding questions in [references/playbooks.md](references/playbooks.md#first-run-without-memory) and plan from live data).
+2. Memory: `Budgebit:list_tasks` with `search: "Coach Memory"` and `include_done: true`, then open it by `task_id`. Also `Budgebit:recall_memory` (BudgeBit Memory, when Notes is on; skip it if it says Notes isn't on). No memory found → run the onboarding workflow in `hachibu-memory` (or, if that skill is missing, ask the 3 onboarding questions in [references/playbooks.md](references/playbooks.md#first-run-without-memory) and plan from live data).
 3. `Budgebit:task_summary` for today's load, overdue count and the week ahead.
 4. Only then pull the tasks the workflow needs.
 5. If the session offers BudgeBit tools that aren't in [references/budgebit-tools.md](references/budgebit-tools.md), follow "When BudgeBit adds tools" in [references/updates.md](references/updates.md).

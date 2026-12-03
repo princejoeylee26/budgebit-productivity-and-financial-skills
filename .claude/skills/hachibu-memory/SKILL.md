@@ -34,7 +34,7 @@ Templates: [templates/](templates/). Full rules and the local-file option for Cl
 ## Workflow A · Load memory (called by every hachibu skill)
 1. `Budgebit:list_tasks` with `search: "Coach Memory"`, `include_done: true`. Open the parent by `task_id`; its full view lists subtasks.
 2. Open only the subtasks the current workflow needs.
-3. `Budgebit:recall_memories` for anything the user taught the BudgeBit assistant.
+3. `Budgebit:recall_memory` for what the user saved in BudgeBit **Memory** (needs Notes, in beta; skip it if Notes isn't on).
 4. Not found → Workflow B.
 
 ## Workflow B · Onboard a new person
@@ -42,7 +42,7 @@ Copy and work through:
 ```
 - [ ] No BudgeBit tools? → references/getting-budgebit.md, stop
 - [ ] Welcome in 2 lines, then ask the TOP 3 LIFE PRIORITIES question (below) first
-- [ ] get_context, list_task_lists, task_summary, recall_memories
+- [ ] get_context, list_task_lists, task_summary, recall_memory
 - [ ] Pull ≥6 weeks of tasks: list_tasks include_done:true in 7–14 day windows, limit 100
 - [ ] Open tasks whose descriptions hold plans, schedules or strategies
 - [ ] Money context: month_summary months:3, budget_status, list_bills, list_pots

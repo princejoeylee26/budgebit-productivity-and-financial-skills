@@ -2,6 +2,11 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.9.0] · 2026-12-03
+- **Notes (beta):** BudgeBit's Note Taker is now reachable by agents. Read tools `list_note_folders`, `list_notes`, `search_notes`, `get_note`, `get_meeting`, `meeting_transcript`, `get_note_attachment`; drafts `propose_note` and `propose_memory`; `tasks`-scope writes `create_note_folder`, `create_note`, `append_note`, `rename_note`, `move_note` (never trash or delete). The `tasks` scope is now called "Manage tasks, habits and notes".
+- **BudgeBit Memory:** `recall_memories` is replaced by `recall_memory(query)`, which searches the user's Memory pages (About me, Preferences, Rules, Glossary). Skills call it next to Coach Memory and skip it when Notes isn't on. New eval `19-notes-and-memory`.
+- Why: users keep personal context and meeting notes in BudgeBit now, and the coach plans better when it can read them.
+
 ## [0.8.0] · 2026-11-14
 - **Habits in Top 3:** a day's Top 3 can now hold habits. `list_top_priorities` lists them (`kind: habit`, goal, done) and `set_top_priorities` takes `habit_ids` for a day (after the tasks, 3 in all; left out = the day's habit picks stay).
 - **Draft a habit check-in:** new tool `propose_habit_log` (`draft` scope) drafts a check-in the user confirms in BudgeBit, for connections without the `tasks` scope. Eval `18-habits` covers both.

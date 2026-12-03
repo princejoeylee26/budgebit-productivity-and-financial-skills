@@ -3,7 +3,7 @@
 Read this when onboarding a new person or refreshing memory. Use only the user's BudgeBit data; mark every pattern with evidence and confidence.
 
 ## 1 · Pull data
-- `get_context`, `list_task_lists` (folders, counts), `task_summary`, `recall_memories`.
+- `get_context`, `list_task_lists` (folders, counts), `task_summary`, `recall_memory`.
 - `list_tasks` with `include_done: true`, `limit: 100`, in windows of 7–14 days (`due_after`/`due_before`) covering ≥6 weeks back and 2 weeks forward. If a window says "Showing 100 of N", split it.
 - Open by `task_id` any task whose title suggests a plan, routine, schedule, strategy, training plan or launch.
 - Money: `month_summary` (`months: 3`), `budget_status` (this month), `list_bills` (`due_within_days: 30`), `list_pots`.
