@@ -2,6 +2,11 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.9.0] · 2026-12-05
+- **Receipts from agents:** new tool `add_transaction_receipt` (`tasks` scope, now shown in BudgeBit as "Manage tasks, habits, notes and receipts") attaches a receipt photo or PDF to a transaction. It never changes the transaction.
+- **File limits:** files from agents are checked before they're stored and count toward the user's storage, plus a daily cap per person (Free 10 files / 20 MB, Pro 100 / 200 MB, Plus 200 / 500 MB). New limit errors `API_FILES`, `API_FILE_MB` and `API_FILES_OFF` are handled like the other limits: stop, say what was reached and when it resets.
+- Why: kakeibo reviews go faster when the receipt sits on the transaction, and the user's plan should decide how much an agent can upload.
+
 ## [0.8.0] · 2026-11-14
 - **Habits in Top 3:** a day's Top 3 can now hold habits. `list_top_priorities` lists them (`kind: habit`, goal, done) and `set_top_priorities` takes `habit_ids` for a day (after the tasks, 3 in all; left out = the day's habit picks stay).
 - **Draft a habit check-in:** new tool `propose_habit_log` (`draft` scope) drafts a check-in the user confirms in BudgeBit, for connections without the `tasks` scope. Eval `18-habits` covers both.
