@@ -28,20 +28,20 @@ Tool names: on Claude.ai they show as `Budgebit:<tool>`, in Claude Code as `mcp_
 |---|---|---|
 | `task_summary` | open counts, done today, overdue, due today, next week | none |
 | `list_task_lists` | lists with folder, open/overdue counts, ids, and each list's custom fields (e.g. `Stage (select: Idea, Draft)`, `Cost (money PHP)`) | none |
-| `list_tasks` | tasks by filter; one task in full with `task_id` | `due_after`, `due_before`, `include_done`, `overdue_only`, `list_id`, `search` (≤60 chars), `status`, `priority`, `tag`, `assigned_to_me` (assigned to the user, or unassigned and theirs), `field` + `field_value` (filter by a custom field, by name and label), `limit` ≤100. Rows show custom field values; one full task shows `time_tracked` |
+| `list_tasks` | tasks by filter; one task in full with `task_id` | `due_after`, `due_before`, `include_done`, `overdue_only`, `list_id`, `search` (≤60 chars), `status`, `priority`, `tag`, `assigned_to_me` (assigned to the user, or unassigned and theirs), `field` + `field_value` (filter by a custom field, by name and label), `limit` ≤100. Rows show custom field values; one full task shows `time_tracked`, `linked_transactions`, `linked_pages` and `linked_from` (tasks and pages that link it) |
 | `time_tracked` | the user's own timer time: total, by task, by day, and the running timer | `from`, `to` (YYYY-MM-DD, local; default this week), `task_id` |
 | `list_top_priorities` | the user's **Top 3** for the day and for that day's week (weeks start Sunday): position, task id, title, status, list, parent, `done`, `free_slots`. A day's slots can also hold habits (`kind: habit`, `habit_id`, name, goal, `done` = today's goal met). Empty = not picked yet. Private to the user; any plan | `date` (YYYY-MM-DD, default today) |
 | `get_task_attachment` | 10-min download link | `attachment_id` from a full task |
-| `propose_task` | draft new task or subtask | `title`, `list_id` or `list_name`, `due_date`, `start_date`, `start_time`, `due_time`, `description` (Markdown ≤20k), `priority`, `tags`, `parent_id`, `budget_id` |
-| `propose_task_update` | draft changes | `task_id` + only changed fields; `description` is the FULL new Markdown; `tags` is the full new list |
+| `propose_task` | draft new task or subtask | `title`, `list_id` or `list_name`, `due_date`, `start_date`, `start_time`, `due_time`, `description` (Markdown ≤20k), `priority`, `tags`, `parent_id`, `budget_id`, `subtasks[]` (≤20: title, description, priority, due_date, due_time; not with `parent_id`; one card saves the parent, then the subtasks in order), `links` |
+| `propose_task_update` | draft changes | `task_id` + only changed fields; `description` is the FULL new Markdown; `tags` is the full new list; `links` adds links |
 
 Direct task tools (only with the `tasks` scope; they **save immediately**, and nothing is ever deleted):
 | Tool | Use | Key params |
 |---|---|---|
 | `create_task_folder` | new folder; returns `exists` with its id if the name is taken | `name` |
 | `create_task_list` | new list, optionally in a folder; returns `exists` if the name is taken | `name`, folder |
-| `create_tasks` | up to 25 tasks (100 with subtasks) in one all-or-nothing call | `list_id`, `parent_id`, `tasks[]` (title, description, dates, times, priority, tags, `assignee_id`, `repeat` daily/weekly/monthly/yearly + `repeat_every` 1–99 (needs `due_date`), `custom_fields` {field name: value}, subtasks) |
-| `update_task` | change only the passed fields | `task_id`, `append_description` (adds Markdown at the end), `description` (replaces), dates/times (`"none"` clears), `status`, `priority`, `tags`, `assignee_id` (person id or `"none"`), `custom_fields` (only the passed fields change; `null` clears one). Completing a repeating task creates its next occurrence |
+| `create_tasks` | up to 25 tasks (100 with subtasks) in one all-or-nothing call | `list_id`, `parent_id`, `tasks[]` (title, description, dates, times, priority, tags, `assignee_id`, `repeat` daily/weekly/monthly/yearly + `repeat_every` 1–99 (needs `due_date`), `custom_fields` {field name: value}, `links`, subtasks) |
+| `update_task` | change only the passed fields | `task_id`, `append_description` (adds Markdown at the end), `description` (replaces), dates/times (`"none"` clears), `status`, `priority`, `tags`, `assignee_id` (person id or `"none"`), `custom_fields` (only the passed fields change; `null` clears one), `links`. Completing a repeating task creates its next occurrence |
 | `start_timer` | start the user's task timer (**Pro only**; one runs at a time, so it stops the running one and says which; a To do task moves to In progress). On Free it returns a "Pro feature" message and saves nothing | `task_id` |
 | `stop_timer` | stop the running timer and say how long it ran; "No timer is running." otherwise | none |
 | `set_top_priorities` | set the user's Top 3 for a day or a week, most important first. **Replaces** that period's Top 3: tasks left out are only taken off the Top 3, never changed. `[]` clears. Any task the user can see works (also view-only). A day can also hold habits: `habit_ids` fill the slots after the tasks (3 in all); leave `habit_ids` out to keep the day's habit picks (if they don't fit, the error names them). Confirm the picks with the user first | `period` (`day`/`week`), `date` (any day in the period, default today), `task_ids` (≤3), `habit_ids` (day only, ≤3) |
@@ -50,6 +50,8 @@ Direct task tools (only with the `tasks` scope; they **save immediately**, and n
 Custom field values go by field name and option label: text (≤120 chars), number, money (major units, the field's currency), checkbox (`true`/`false`), select (an option label). An unknown field or option is refused with the valid choices, before anything is saved. Transaction fields can't be set by agents.
 
 Before creating anything, check for duplicates with `list_task_lists` and `list_tasks`. Write detailed Markdown descriptions. Tell the user exactly what was saved.
+
+**Links:** `links: { transactions?: [ids], pages?: [ids] }` (≤20 each, added to the task's existing links, ids from `list_transactions` / `list_notes`; pages in Trash are refused). When a task is about a spend or a note, link them so the user can jump between them.
 
 Patterns:
 - Today: `due_after = due_before = today`. Overdue: `overdue_only: true`.
@@ -82,7 +84,7 @@ Patterns:
 | `month_summary` | income, expense, net per month (own accounts, base currency) | `month`, `months` ≤12 for a trend ending at `month` |
 | `spending_by_category` | totals per top-level category | `month`, `kind` expense/income |
 | `budget_status` | budget, available (with rollover), spent, left, state ok/warn/over | `month` |
-| `list_transactions` | transactions newest first | `from`, `to` required; `category_ids`, `account_ids`, `types`, `pot_id`, `tag`, `search`, `limit` ≤200 |
+| `list_transactions` | transactions newest first | `from`, `to` required; `category_ids`, `account_ids`, `types`, `pot_id`, `tag`, `search`, `limit` ≤200. The `linked` column names tasks and pages that link a transaction |
 | `list_bills` | bills and planned income/transfers, next due | `due_within_days` ≤90 (overdue included) |
 | `list_pots` | shared pots, targets, who owes whom | none |
 | `list_categories` | category ids and subcategories | `kind` |

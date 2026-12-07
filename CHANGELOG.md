@@ -2,6 +2,11 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.10.0] · 2026-12-07
+- **Links:** `create_tasks`, `update_task`, `propose_task` and `propose_task_update` take `links` (transaction and Notes page ids, up to 20 each). `list_tasks` with `task_id` now shows what a task links and what links to it; `list_transactions` has a `linked` column.
+- **Draft a task with its subtasks:** `propose_task` takes `subtasks` (up to 20). The user confirms one card; BudgeBit saves the parent first, then each subtask in order.
+- Why: a plan step and the spend or note behind it belong together, and read-and-draft connections can now draft a whole small project in one card.
+
 ## [0.9.0] · 2026-12-05
 - **Receipts from agents:** new tool `add_transaction_receipt` (`tasks` scope, now shown in BudgeBit as "Manage tasks, habits, notes and receipts") attaches a receipt photo or PDF to a transaction. It never changes the transaction.
 - **File limits:** files from agents are checked before they're stored and count toward the user's storage, plus a daily cap per person (Free 10 files / 20 MB, Pro 100 / 200 MB, Plus 200 / 500 MB). New limit errors `API_FILES`, `API_FILE_MB` and `API_FILES_OFF` are handled like the other limits: stop, say what was reached and when it resets.
