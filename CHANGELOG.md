@@ -2,6 +2,11 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.11.0] · 2026-12-11
+- **Change a draft in place:** new tools `update_draft` and `list_drafts` (`draft` scope). Instead of drafting the same thing again, an agent re-runs the draft's `propose_*` tool with the full new input and BudgeBit replaces the card the user hasn't confirmed yet (own drafts, same kind, last 7 days). Works for money, task, note and habit drafts.
+- **Timers on read-and-draft connections:** `start_timer` (Pro) and `stop_timer` now need only the `draft` scope, not `tasks`.
+- Why: "make it 500 instead" should fix the waiting card, not leave two cards to choose from, and starting a timer is safe to do without full task access.
+
 ## [0.10.0] · 2026-12-07
 - **Links:** `create_tasks`, `update_task`, `propose_task` and `propose_task_update` take `links` (transaction and Notes page ids, up to 20 each). `list_tasks` with `task_id` now shows what a task links and what links to it; `list_transactions` has a `linked` column.
 - **Draft a task with its subtasks:** `propose_task` takes `subtasks` (up to 20). The user confirms one card; BudgeBit saves the parent first, then each subtask in order.
