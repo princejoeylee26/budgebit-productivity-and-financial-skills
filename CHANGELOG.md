@@ -2,6 +2,11 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.12.0] · 2026-12-12
+- **Skills:** BudgeBit users can write their own recipes in Notes › Skills. New tools `list_skills`, `use_skill` (read), `propose_skill` (`draft`), `create_skill` and `update_skill` (`tasks`). `hachibu-memory` now checks `list_skills` when it loads memory and follows a matching skill inside hachibu's rules.
+- **Memory:** `recall_memories` is now `recall_memory` (the Memory pages in Notes); new `update_memory` (`tasks` scope) adds one line right away, and `propose_memory` drafts one.
+- Why: the user's own way of doing a review or a plan should win over a generic default, and "remember this" should land in the same Memory the BudgeBit assistant reads.
+
 ## [0.11.0] · 2026-12-11
 - **Change a draft in place:** new tools `update_draft` and `list_drafts` (`draft` scope). Instead of drafting the same thing again, an agent re-runs the draft's `propose_*` tool with the full new input and BudgeBit replaces the card the user hasn't confirmed yet (own drafts, same kind, last 7 days). Works for money, task, note and habit drafts.
 - **Timers on read-and-draft connections:** `start_timer` (Pro) and `stop_timer` now need only the `draft` scope, not `tasks`.

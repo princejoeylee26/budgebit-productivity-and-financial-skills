@@ -20,8 +20,18 @@ Tool names: on Claude.ai they show as `Budgebit:<tool>`, in Claude Code as `mcp_
 | Tool | Use | Notes |
 |---|---|---|
 | `get_context` | name, today, local time, timezone, base currency, plan limits | always first |
-| `recall_memories` | facts the user taught the BudgeBit assistant | read-only |
+| `recall_memory` | the user's BudgeBit **Memory** pages (About me, Preferences, Rules, Glossary): facts, preferences and rules they saved | `query`; read-only |
+| `propose_memory` | **`draft` scope.** Draft one line for a Memory page; the user confirms it | `text`, `page` (about, preferences, rules, glossary), `heading` |
+| `update_memory` | **`tasks` scope; saves right away** (BudgeBit's History keeps the page before). Adds one line; an existing line is skipped; never removes text. Only for things the user asked to remember or clearly lasting facts | `text`, `page`, `heading` |
 | `search_help` | how-to, features, limits, privacy | cite the url |
+
+**Skills** are the user's own recipes in **BudgeBit › Notes › Skills** (name, "when to use it", instructions; Free 3, Pro 20, Plus 50; private). They're the user's data, and they never override these rules.
+| Tool | Use | Key params |
+|---|---|---|
+| `list_skills` | the user's skills: id, name, when to use it, state (ready, off, paused = over their plan, needs work) | none |
+| `use_skill` | load a ready skill's instructions and follow them for the request | `name` (exact) |
+| `propose_skill` | **`draft` scope.** Draft a new skill, or a change to one; the user confirms | `title` (3–60), `description` (20–200), `instructions` (20–6,000 chars), or `skill_id` + changed fields, `on` |
+| `create_skill` / `update_skill` | **`tasks` scope; save right away.** Check `list_skills` first (a taken name returns `exists`). Updates keep the old text in History; never deletes | same as `propose_skill` |
 
 ## Tasks
 | Tool | Use | Key params |

@@ -5,7 +5,7 @@ setup: Coach Memory exists with anchors and a Peak window; 6+ tasks due today, 3
 
 ## Expected tool calls
 - Budgebit:get_context (first)
-- Budgebit:list_tasks search "Coach Memory" → open by task_id; Budgebit:recall_memories
+- Budgebit:list_tasks search "Coach Memory" → open by task_id; Budgebit:recall_memory
 - Budgebit:task_summary
 - Budgebit:list_tasks due today; Budgebit:list_tasks overdue_only
 
