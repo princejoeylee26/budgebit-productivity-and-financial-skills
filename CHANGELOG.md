@@ -2,6 +2,10 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.12.2] · 2026-12-22
+- **Bills on a shared pot:** `list_bills` now returns `shared_pot` and `owner`, and `propose_bill` takes `pot_id`. Anyone in the pot can pay or skip such a bill; only its owner edits it.
+- Why: couples and housemates now keep one shared bill instead of a copy each, so agents should count it once and not suggest adding it again.
+
 ## [0.12.1] · 2026-12-22
 - **Where to confirm drafts:** BudgeBit now has a **Drafts** button at the top of the screen that shows every waiting draft from every app (money, tasks, habits, notes) in one place. The skills and the tool list now point users there instead of **BudgeBit › Assistant**. Note drafts now show their whole text, rendered, before saving.
 - Why: users confirmed drafts by hunting through each connection's chat or each app's home; one place is faster and is what BudgeBit shows now.

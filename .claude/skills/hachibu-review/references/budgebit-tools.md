@@ -97,13 +97,13 @@ Patterns:
 | `spending_by_category` | totals per top-level category | `month`, `kind` expense/income |
 | `budget_status` | budget, available (with rollover), spent, left, state ok/warn/over | `month` |
 | `list_transactions` | transactions newest first | `from`, `to` required; `category_ids`, `account_ids`, `types`, `pot_id`, `tag`, `search`, `limit` ≤200. The `linked` column names tasks and pages that link a transaction |
-| `list_bills` | bills and planned income/transfers, next due | `due_within_days` ≤90 (overdue included) |
+| `list_bills` | bills and planned income/transfers, next due. `shared_pot` names the pot a bill is shared on: it is **one** bill for everyone there, so count it once. `owner` is filled when it is someone else's | `due_within_days` ≤90 (overdue included) |
 | `list_pots` | shared pots, targets, who owes whom | none |
 | `list_categories` | category ids and subcategories | `kind` |
 | `propose_transaction` | draft expense/income/transfer | `type`, `amount`, `occurred_on`, `account_id`, `category_id`, `to_account_id`, `note`, `pot_id`, `currency` |
 | `propose_budget` | draft a month's budget for a category | `category_id`, `month`, `amount`, `rollover` |
 | `propose_copy_budgets` | draft copying last month's budgets | `month` |
-| `propose_bill` / `propose_bill_action` | draft a bill or pay/skip/pause/resume | see tool schema |
+| `propose_bill` / `propose_bill_action` | draft a bill or pay/skip/pause/resume. `pot_id` shares an expense bill with a pot's people (`none` takes it off). Anyone in the pot can pay or skip it; only its owner edits or pauses it | `pot_id`, see tool schema |
 | `propose_pot` / `propose_category` / `propose_account` | draft new ones | see tool schema |
 | `add_transaction_receipt` | `tasks` scope: attach a receipt photo (JPEG, PNG, WebP) or PDF to a transaction in an account the user can edit. Saves right away and never changes the transaction | `transaction_id`, `file_name`, `content_base64` (see tool schema) |
 
