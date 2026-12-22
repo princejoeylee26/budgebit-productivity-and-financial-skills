@@ -2,6 +2,10 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.12.1] · 2026-12-22
+- **Where to confirm drafts:** BudgeBit now has a **Drafts** button at the top of the screen that shows every waiting draft from every app (money, tasks, habits, notes) in one place. The skills and the tool list now point users there instead of **BudgeBit › Assistant**. Note drafts now show their whole text, rendered, before saving.
+- Why: users confirmed drafts by hunting through each connection's chat or each app's home; one place is faster and is what BudgeBit shows now.
+
 ## [0.12.0] · 2026-12-12
 - **Skills:** BudgeBit users can write their own recipes in Notes › Skills. New tools `list_skills`, `use_skill` (read), `propose_skill` (`draft`), `create_skill` and `update_skill` (`tasks`). `hachibu-memory` now checks `list_skills` when it loads memory and follows a matching skill inside hachibu's rules.
 - **Memory:** `recall_memories` is now `recall_memory` (the Memory pages in Notes); new `update_memory` (`tasks` scope) adds one line right away, and `propose_memory` drafts one.

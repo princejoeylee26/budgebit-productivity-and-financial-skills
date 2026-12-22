@@ -24,7 +24,7 @@ BudgeBit's agent connections work on **Free** (1 agent, 100 requests a day) and 
 - Store it in an environment variable or your agent's secret store. **Never paste it into a repo, a prompt or a skill file.**
 - Each key has scopes:
   - `read`: everything you can see in the app.
-  - `draft`: the `propose_*` tools. Drafts wait for your tap in **BudgeBit › Assistant**.
+  - `draft`: the `propose_*` tools. Drafts wait for your tap under the **Drafts** button at the top of BudgeBit.
   - `tasks` (optional): direct task tools such as `create_tasks` and `update_task`, which save immediately.
 - For hachibu, turn on `read` and `draft`. Add `tasks` only if you want the coach to create lists and memory tasks without tapping each draft.
 - Limits: Free 1 connection, 30 weighted calls a minute and 100 a day; Pro 2 connections, 120 a minute per key and 5,000 a day. Days reset at midnight UTC. Over a limit, the agent gets a clear message with the limit, the reset time and (on Free) an upgrade link. On Free, a second connection is saved **paused** until you remove the first.
