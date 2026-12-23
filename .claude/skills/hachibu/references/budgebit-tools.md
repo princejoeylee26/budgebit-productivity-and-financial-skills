@@ -19,7 +19,7 @@ Tool names: on Claude.ai they show as `Budgebit:<tool>`, in Claude Code as `mcp_
 ## Context and memory
 | Tool | Use | Notes |
 |---|---|---|
-| `get_context` | name, today, local time, timezone, base currency, plan limits | always first |
+| `get_context` | name and `user_id`, today, local time, timezone, base currency, plan limits | always first |
 | `recall_memory` | the user's BudgeBit **Memory** pages (About me, Preferences, Rules, Glossary): facts, preferences and rules they saved | `query`; read-only |
 | `propose_memory` | **`draft` scope.** Draft one line for a Memory page; the user confirms it | `text`, `page` (about, preferences, rules, glossary), `heading` |
 | `update_memory` | **`tasks` scope; saves right away** (BudgeBit's History keeps the page before). Adds one line; an existing line is skipped; never removes text. Only for things the user asked to remember or clearly lasting facts | `text`, `page`, `heading` |
@@ -38,7 +38,7 @@ Tool names: on Claude.ai they show as `Budgebit:<tool>`, in Claude Code as `mcp_
 |---|---|---|
 | `task_summary` | open counts, done today, overdue, due today, next week | none |
 | `list_task_lists` | lists with folder, open/overdue counts, ids, and each list's custom fields (e.g. `Stage (select: Idea, Draft)`, `Cost (money PHP)`) | none |
-| `list_tasks` | tasks by filter; one task in full with `task_id` | `due_after`, `due_before`, `include_done`, `overdue_only`, `list_id`, `search` (≤60 chars), `status`, `priority`, `tag`, `assigned_to_me` (assigned to the user, or unassigned and theirs), `field` + `field_value` (filter by a custom field, by name and label), `limit` ≤100. Rows show custom field values; one full task shows `time_tracked`, `linked_transactions`, `linked_pages` and `linked_from` (tasks and pages that link it) |
+| `list_tasks` | tasks by filter; one task in full with `task_id` | `due_after`, `due_before`, `include_done`, `overdue_only`, `list_id`, `search` (≤60 chars), `status`, `priority`, `tag`, `assigned_to_me` (assigned to the user, or unassigned and theirs), `field` + `field_value` (filter by a custom field, by name and label), `limit` ≤100. Rows show custom field values; one full task shows `time_tracked`, `linked_transactions`, `linked_pages` and `linked_from` (tasks and pages that link it), plus open `comments` (each with a `thread_id`) and `people` on its list (ids for mentions) |
 | `time_tracked` | the user's own timer time: total, by task, by day, and the running timer | `from`, `to` (YYYY-MM-DD, local; default this week), `task_id` |
 | `list_top_priorities` | the user's **Top 3** for the day and for that day's week (weeks start Sunday): position, task id, title, status, list, parent, `done`, `free_slots`. A day's slots can also hold habits (`kind: habit`, `habit_id`, name, goal, `done` = today's goal met). Empty = not picked yet. Private to the user; any plan | `date` (YYYY-MM-DD, default today) |
 | `get_task_attachment` | 10-min download link | `attachment_id` from a full task |
@@ -56,6 +56,7 @@ Direct task tools (only with the `tasks` scope; they **save immediately**, and n
 | `create_task_list` | new list, optionally in a folder; returns `exists` if the name is taken | `name`, folder |
 | `create_tasks` | up to 25 tasks (100 with subtasks) in one all-or-nothing call | `list_id`, `parent_id`, `tasks[]` (title, description, dates, times, priority, tags, `assignee_id`, `repeat` daily/weekly/monthly/yearly + `repeat_every` 1–99 (needs `due_date`), `custom_fields` {field name: value}, `links`, subtasks) |
 | `update_task` | change only the passed fields | `task_id`, `append_description` (adds Markdown at the end), `description` (replaces), dates/times (`"none"` clears), `status`, `priority`, `tags`, `assignee_id` (person id or `"none"`), `custom_fields` (only the passed fields change; `null` clears one), `links`. Completing a repeating task creates its next occurrence |
+| `add_comment` | comment on a task as the user, shown with the connection's name ("via Claude") | `task_id`, `body` (plain text; `@Name` mentions someone on the list, links from `find_mentions` work), `mention_people` (ids from `people`), `thread_id` to reply. People mentioned get a notification, so comment only when the user asks |
 | `set_top_priorities` | set the user's Top 3 for a day or a week, most important first. **Replaces** that period's Top 3: tasks left out are only taken off the Top 3, never changed. `[]` clears. Any task the user can see works (also view-only). A day can also hold habits: `habit_ids` fill the slots after the tasks (3 in all); leave `habit_ids` out to keep the day's habit picks (if they don't fit, the error names them). Confirm the picks with the user first | `period` (`day`/`week`), `date` (any day in the period, default today), `task_ids` (≤3), `habit_ids` (day only, ≤3) |
 | `add_task_attachment` | attach a file to a task (≤10 MB, ≤5 per task; checked before it's stored) | see the tool schema |
 

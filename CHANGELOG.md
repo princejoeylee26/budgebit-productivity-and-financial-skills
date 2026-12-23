@@ -2,6 +2,10 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.13.0] · 2026-12-23
+- **Comments on tasks:** new tool `add_comment` (`tasks` scope) writes a comment on a task as the user, marked with the connection's name. `list_tasks` with `task_id` now shows the task's open comments and the people on its list, and `get_context` returns `user_id`.
+- Why: an agent can now answer a question or leave a finding where the people on a task will see it. Mentions notify people, so it comments only when the user asks.
+
 ## [0.12.2] · 2026-12-22
 - **Bills on a shared pot:** `list_bills` now returns `shared_pot` and `owner`, and `propose_bill` takes `pot_id`. Anyone in the pot can pay or skip such a bill; only its owner edits it.
 - Why: couples and housemates now keep one shared bill instead of a copy each, so agents should count it once and not suggest adding it again.
