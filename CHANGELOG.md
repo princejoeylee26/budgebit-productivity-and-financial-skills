@@ -2,6 +2,11 @@
 
 All notable changes to hachibu. Versions follow [semver](https://semver.org): patch = wording, minor = new playbook/principle/workflow/eval, major = memory layout or behaviour users rely on (with a migration note).
 
+## [0.13.1] · 2026-12-24
+- **One address for every agent:** BudgeBit's agent address is now `https://mcp.budgebit.com/mcp`. The setup guide shows it directly instead of placeholders. Older addresses keep working, so nobody needs to reconnect.
+- **Current limits:** Pro is 1,500 requests a day (the docs still said 5,000), and Plus connects 4 agents with 3,000 a day.
+- Why: Claude and Gemini used to need different, longer addresses, which was easy to get wrong.
+
 ## [0.13.0] · 2026-12-23
 - **Comments on tasks:** new tool `add_comment` (`tasks` scope) writes a comment on a task as the user, marked with the connection's name. `list_tasks` with `task_id` now shows the task's open comments and the people on its list, and `get_context` returns `user_id`.
 - Why: an agent can now answer a question or leave a finding where the people on a task will see it. Mentions notify people, so it comments only when the user asks.
